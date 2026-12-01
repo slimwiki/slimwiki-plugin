@@ -54,6 +54,21 @@ SlimWiki under Profile → API keys.
   pages can be restored.
 - **Rate limit.** 120 requests per minute per connection.
 
+## What the plugin runs and sends
+
+- **Nothing runs on your machine.** The plugin is a skill (instructions for
+  the assistant) and the address of SlimWiki's hosted MCP server.
+- **It talks only to SlimWiki.** Every tool call is an HTTPS request to
+  `https://api.slimwiki.com/mcp`, made as you, with the access you approved
+  when signing in. It sends what the tool needs: IDs, a search query, and
+  the title and content of pages you ask it to create or edit. Nothing is
+  sent anywhere else.
+- **What SlimWiki keeps.** Pages you create or edit are saved in your wiki
+  (with their previous version in the page history). SlimWiki's handling of
+  your data is described in its [privacy policy](https://slimwiki.com/privacy).
+- **Revoking.** Profile → Connections → Connected apps on slimwiki.com lists
+  every assistant you connected; revoke one to sign it out straight away.
+
 ## Example prompts
 
 - "Find our onboarding guide and summarise it."
