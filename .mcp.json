@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "slimwiki": {
+      "type": "http",
+      "url": "https://api.slimwiki.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "slimwiki",
+  "version": "1.0.0",
+  "description": "Search, read, create and edit pages in your SlimWiki team wikis. Bundles the SlimWiki MCP server and the SlimWiki skill.",
+  "author": { "name": "SlimWiki", "email": "support@slimwiki.com", "url": "https://slimwiki.com" },
+  "homepage": "https://slimwiki.com/features/ai-agents",
+  "repository": "https://github.com/slimwiki/slimwiki-plugin",
+  "license": "MIT",
+  "keywords": ["wiki", "knowledge base", "documentation", "notes", "mcp"]
+}
