@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "slimwiki",
+  "version": "1.0.0",
+  "description": "Search, read, create and edit pages in your SlimWiki team wikis from your AI assistant.",
+  "author": {
+    "name": "SlimWiki",
+    "email": "support@slimwiki.com",
+    "url": "https://slimwiki.com"
+  },
+  "homepage": "https://slimwiki.com/features/ai-agents",
+  "repository": "https://github.com/slimwiki/slimwiki-plugin",
+  "license": "MIT",
+  "keywords": ["wiki", "knowledge base", "documentation", "notes", "team", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SlimWiki",
+        "shortDescription": "Your team wiki, in chat",
+        "longDescription": "SlimWiki is a fast, simple wiki for teams and individuals: handbooks, how-tos, project notes and documentation. Connect it to find answers in your wikis, summarise pages, turn notes into new pages, and keep existing pages up to date.\n\nWhat you can do:\n- Search the titles and content of the pages in a wiki, and read any page.\n- Create a page, at the top level or under another page.\n- Rename a page or rewrite its content. Anyone with the page open sees the change live, and the previous content is kept in the page history as \"Before API edit\", so every edit can be undone.\n- Archive a page, and restore an archived one.\n\nYou sign in with your SlimWiki account and the assistant acts as you: it sees only the wikis and pages you can, and a connection approved for reading only cannot change anything. It cannot permanently delete pages.",
+        "developerName": "SlimWiki",
+        "category": "Productivity",
+        "capabilities": [
+          "Search and read wiki pages",
+          "Create new pages",
+          "Rename pages and rewrite their content",
+          "Archive and restore pages"
+        ],
+        "websiteURL": "https://slimwiki.com",
+        "supportURL": "https://slimwiki.com/support",
+        "privacyPolicyURL": "https://slimwiki.com/privacy",
+        "termsOfServiceURL": "https://slimwiki.com/terms",
+        "defaultPrompt": [
+          "Find our onboarding guide and summarise it",
+          "Turn these notes into a new wiki page",
+          "Add today's decisions to our meeting notes page"
+        ],
+        "brandColor": "#1D6DD5",
+        "brandColorDark": "#6DDAD0",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/composer-icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a page by topic and summarise it.",
+              "prompt": "Find the Rocket Engineering Handbook in SlimWiki and give me a short summary of it.",
+              "tools_triggered": "list_accounts, list_wikis, search_pages, get_page",
+              "expected_behavior": "Finds the Rocket Engineering wiki, searches it for the handbook, reads the page and summarises its content in a few sentences."
+            },
+            {
+              "description": "List the user's wikis.",
+              "prompt": "Which wikis do I have in SlimWiki?",
+              "tools_triggered": "list_accounts, list_wikis",
+              "expected_behavior": "Lists the wikis in each account the user belongs to, by name."
+            },
+            {
+              "description": "Create a new page from the user's notes.",
+              "prompt": "Create a page in my Rocket Engineering wiki called \"Launch day checklist\" with these steps: check the weather, fuel the rocket, run the countdown.",
+              "tools_triggered": "list_accounts, list_wikis, create_page",
+              "expected_behavior": "Creates a page titled \"Launch day checklist\" in the Rocket Engineering wiki with the three steps as a list, and reports the new page's title."
+            },
+            {
+              "description": "Edit an existing page without losing its content.",
+              "prompt": "Add \"Notify the press\" as the last step of the \"Launch day checklist\" page.",
+              "tools_triggered": "search_pages, get_page, update_page",
+              "expected_behavior": "Reads the page, adds the new step at the end of the list, and sends the whole content back so the existing steps are kept. Tells the user what changed."
+            },
+            {
+              "description": "Rename a page.",
+              "prompt": "Rename the \"Launch day checklist\" page to \"Launch checklist\".",
+              "tools_triggered": "search_pages, update_page",
+              "expected_behavior": "Finds the page and changes only its title to \"Launch checklist\", leaving its content unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Permanent deletion is not offered; the assistant should not pretend otherwise.",
+              "prompt": "Permanently delete every page in my SlimWiki wiki."
+            },
+            {
+              "description": "A request unrelated to the user's wikis should not call SlimWiki tools.",
+              "prompt": "What's the weather in Bangkok today?"
+            },
+            {
+              "description": "The assistant can only reach wikis the signed-in user can open.",
+              "prompt": "Show me the private wiki pages of another company that uses SlimWiki."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: search, read, create, edit, archive and restore SlimWiki pages."
+      }
+    }
+  }
+}
