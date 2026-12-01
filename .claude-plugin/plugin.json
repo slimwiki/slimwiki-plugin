@@ -18,7 +18,7 @@
     "notes",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://developers.slimwiki.com/docs/mcp",
   "supportUrl": "https://slimwiki.com/support",
   "privacyPolicyUrl": "https://slimwiki.com/privacy",
