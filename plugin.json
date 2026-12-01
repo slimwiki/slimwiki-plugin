@@ -11,7 +11,14 @@
   "homepage": "https://slimwiki.com/features/ai-agents",
   "repository": "https://github.com/slimwiki/slimwiki-plugin",
   "license": "MIT",
-  "keywords": ["wiki", "knowledge base", "documentation", "notes", "team", "mcp"],
+  "keywords": [
+    "wiki",
+    "knowledge base",
+    "documentation",
+    "notes",
+    "team",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -89,7 +96,8 @@
               "prompt": "Show me the private wiki pages of another company that uses SlimWiki."
             }
           ]
-        }
+        },
+        "demo_recording_url": "https://youtu.be/SGd0pGzHGdU"
       },
       "publication": {
         "release_notes": "First release: search, read, create, edit, archive and restore SlimWiki pages."
