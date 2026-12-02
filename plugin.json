@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "slimwiki",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search, read, create and edit pages in your SlimWiki team wikis from your AI assistant.",
   "author": {
     "name": "SlimWiki",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "SlimWiki",
         "shortDescription": "Your team wiki, in chat",
-        "longDescription": "SlimWiki is a fast, simple wiki for teams and individuals: handbooks, how-tos, project notes and documentation. Connect it to find answers in your wikis, summarise pages, turn notes into new pages, and keep existing pages up to date.\n\nWhat you can do:\n- Search the titles and content of the pages in a wiki, and read any page.\n- Create a page, at the top level or under another page.\n- Rename a page or rewrite its content. Anyone with the page open sees the change live, and the previous content is kept in the page history as \"Before API edit\", so every edit can be undone.\n- Archive a page, and restore an archived one.\n\nYou sign in with your SlimWiki account and the assistant acts as you: it sees only the wikis and pages you can, and a connection approved for reading only cannot change anything. It cannot permanently delete pages.",
+        "longDescription": "SlimWiki is a fast, simple wiki for teams and individuals: handbooks, how-tos, project notes and documentation. Connect it to find answers in your wikis, summarise pages, turn notes into new pages, and keep existing pages up to date.\n\nWhat you can do:\n- Search the titles and content of the pages in a wiki, and read any page.\n- Create a page, at the top level or under another page.\n- Rename a page or rewrite its content. Anyone with the page open sees the change live, and the previous content is saved in the page history as \"Before API edit\", where it can be restored.\n- Archive a page, and restore an archived one.\n\nYou sign in with your SlimWiki account and the assistant acts as you: it sees only the wikis and pages you can, and a connection approved for reading only cannot change anything. It cannot permanently delete pages.",
         "developerName": "SlimWiki",
         "category": "Productivity",
         "capabilities": [

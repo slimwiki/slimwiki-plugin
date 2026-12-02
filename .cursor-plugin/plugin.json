@@ -2,7 +2,7 @@
   "name": "slimwiki",
   "displayName": "SlimWiki",
   "description": "Search, read, create and edit pages in your SlimWiki team wikis. Sign in with your SlimWiki account; the agent sees only what you can.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "SlimWiki", "email": "support@slimwiki.com" },
   "homepage": "https://slimwiki.com/features/ai-agents",
   "repository": "https://github.com/slimwiki/slimwiki-plugin",

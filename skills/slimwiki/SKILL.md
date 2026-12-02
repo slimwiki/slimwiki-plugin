@@ -9,26 +9,18 @@ SlimWiki is a wiki for teams. This skill lets you read and search the
 wikis and pages the user has access to, create new pages, and edit
 existing ones.
 
-## Pick the interface
+## The tools
 
-Use the first one that is available. All three do the same things with
-the same permissions.
+This plugin connects the SlimWiki MCP server (`https://api.slimwiki.com/mcp`),
+which offers the tools `whoami`, `list_accounts`, `list_wikis`,
+`list_pages`, `search_pages`, `get_page`, `create_page`, `update_page`,
+`archive_page` and `restore_page`. Use only these tools to work with
+SlimWiki. They act as the signed-in user, with that person's permissions.
 
-1. **MCP tools.** If tools named `whoami`, `list_accounts`, `list_wikis`,
-   `list_pages`, `search_pages`, `get_page`, `create_page`, `update_page`,
-   `archive_page` and `restore_page` from a `slimwiki` server are
-   available, use them.
-2. **The `slimwiki` CLI.** If `slimwiki --version` works, run
-   `slimwiki agent-help` once and follow what it prints. Check it is
-   signed in with `slimwiki auth status`; if not, ask the user to run
-   `slimwiki auth login`.
-3. **The HTTP API.** If the environment variable `SLIMWIKI_API_KEY` is
-   set, call `https://api.slimwiki.com/v1` with the header
-   `Authorization: Bearer $SLIMWIKI_API_KEY`.
-
-If none is available, tell the user what is missing: an MCP connection,
-the CLI, or an API key created in SlimWiki under Profile → API keys. Do
-not ask the user to paste a key into the conversation.
+If the tools are not available or every call fails with `unauthorized`,
+ask the user to connect SlimWiki (sign in and approve the connection in
+the browser). Do not ask the user to paste an API key or password into
+the conversation.
 
 ## How SlimWiki is organised
 
@@ -40,19 +32,18 @@ To find a page you usually go: list accounts → list wikis in the account
 
 ## What you can do
 
-| Task | MCP tool | HTTP API |
-|---|---|---|
-| Check the connection | `whoami` | `GET /v1/me` |
-| List accounts | `list_accounts` | `GET /v1/accounts` |
-| List wikis in an account | `list_wikis` | `GET /v1/wikis?account_id=…` |
-| List pages in a wiki | `list_pages` | `GET /v1/wikis/{wiki_id}/pages` |
-| Search pages in a wiki | `search_pages` | `GET /v1/wikis/{wiki_id}/pages/search?query=…` |
-| Read a page with its content | `get_page` | `GET /v1/pages/{page_id}` |
-| Find a page from its URL slug or hash | (use `search_pages`) | `GET /v1/wikis/{wiki_id}/pages/lookup?slug=…` |
-| Create a page | `create_page` | `POST /v1/pages` |
-| Rename a page or replace its content | `update_page` | `PATCH /v1/pages/{page_id}` |
-| Archive a page | `archive_page` | `POST /v1/pages/{page_id}/archive` |
-| Restore an archived page | `restore_page` | `POST /v1/pages/{page_id}/restore` |
+| Task | Tool |
+|---|---|
+| Check the connection | `whoami` |
+| List accounts | `list_accounts` |
+| List wikis in an account | `list_wikis` |
+| List pages in a wiki | `list_pages` |
+| Search pages in a wiki | `search_pages` |
+| Read a page with its content | `get_page` |
+| Create a page | `create_page` |
+| Rename a page or replace its content | `update_page` |
+| Archive a page | `archive_page` |
+| Restore an archived page | `restore_page` |
 
 Lists return `{ "object": "list", "data": [...], "has_more": true|false }`.
 Page lists also return `page`, `page_size` and `total`; ask for the next
@@ -75,11 +66,11 @@ user can undo it. Archived pages can't be edited; restore them first.
 
 ## What you cannot do
 
-- **Delete a page with the MCP tools.** Archive it instead. The HTTP API
-  can permanently delete an archived page (`DELETE /v1/pages/{page_id}`);
-  only do that when the user has explicitly asked for permanent deletion.
+- **Delete a page permanently.** None of the tools does that. Archive the
+  page instead; archived pages can be restored.
 - **Anything the user cannot do themselves.** You act as the user. A
-  read-only key cannot create, edit or archive pages.
+  connection approved for reading only cannot create, edit or archive
+  pages.
 
 ## Writing page content
 
@@ -125,9 +116,9 @@ Rules:
 
 Errors look like `{ "error": { "code": "…", "message": "…" } }`.
 
-- `unauthorized`: the key is missing, wrong, revoked or expired. Ask the
-  user for a working connection; do not retry.
-- `insufficient_scope`: the key is read-only. Tell the user.
+- `unauthorized`: the connection is missing, revoked or expired. Ask the
+  user to reconnect SlimWiki; do not retry.
+- `insufficient_scope`: the connection is read-only. Tell the user.
 - `not_found`: the ID is wrong, or the user cannot see it.
 - `invalid_request`: fix the fields listed in `error.details` and retry.
 - `rate_limited`: wait the number of seconds in `Retry-After`, then retry.

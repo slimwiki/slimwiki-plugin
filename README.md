@@ -47,22 +47,25 @@ SlimWiki under Profile → API keys.
 - **It acts as you.** The assistant reaches only the wikis and pages you
   can open, with your permissions. A read-only connection can't change
   anything.
-- **Edits can be undone.** `update_page` replaces a page's content. Anyone
-  with the page open sees the change live, and the previous content is
-  kept in the page history as "Before API edit".
-- **No permanent delete.** The assistant can archive a page, and archived
-  pages can be restored.
+- **Edits replace content.** `update_page` replaces a page's whole body,
+  and the tool is marked as destructive. Anyone with the page open sees the change live. Before the change,
+  SlimWiki saves the old content in the page history as "Before API edit",
+  where you can restore it.
+- **No permanent delete.** No tool deletes a page. The assistant can
+  archive a page, and archived pages can be restored.
 - **Rate limit.** 120 requests per minute per connection.
 
 ## What the plugin runs and sends
 
 - **Nothing runs on your machine.** The plugin is a skill (instructions for
-  the assistant) and the address of SlimWiki's hosted MCP server.
+  the assistant) and the address of SlimWiki's hosted MCP server. The skill
+  only uses the MCP tools above; it runs no commands and reads no files or
+  environment variables.
 - **It talks only to SlimWiki.** Every tool call is an HTTPS request to
   `https://api.slimwiki.com/mcp`, made as you, with the access you approved
   when signing in. It sends what the tool needs: IDs, a search query, and
-  the title and content of pages you ask it to create or edit. Nothing is
-  sent anywhere else.
+  the title and content of pages you ask it to create or edit. The plugin
+  itself sends nothing anywhere else.
 - **What SlimWiki keeps.** Pages you create or edit are saved in your wiki
   (with their previous version in the page history). SlimWiki's handling of
   your data is described in its [privacy policy](https://slimwiki.com/privacy).
